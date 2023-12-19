@@ -3,6 +3,8 @@
 #include <fstream>
 #include <string>
 
+#include <sys/stat.h>
+
 #include "release_utils.h"
 #include "config_parser.h"
 
@@ -44,9 +46,9 @@ void listFiles(string rootdirPath) {
     while((ptr = readdir(dir)) != NULL) //循环读取目录数据
     {
         if (strcmp(ptr->d_name, ".") == 0 || strcmp(ptr->d_name, "..") == 0) continue;
-        //printf("d_name : %s\n", ptr->d_name);
         x=ptr->d_name;
         dirPath = rootdirPath + "/" + x;
+        //printf("path : %s\n", dirPath.c_str());
         if (FindKeyWordEndFix(dirPath, ".patch")
             || FindKeyWordEndFix(dirPath, ".diff")
             || FindKeyWordEndFix(dirPath, "vmlinux")
@@ -59,7 +61,12 @@ void listFiles(string rootdirPath) {
                 }
                 continue;
             } else {
-                listFiles(dirPath);
+                struct stat buf;
+                if ((stat(dirPath.c_str(), &buf) == 0) && S_ISDIR(buf.st_mode)) {
+                    listFiles(dirPath);
+                } else {
+                    printf("Skip invalid file: %s\n", dirPath.c_str());
+                }
             }
     }
     closedir(dir);//关闭目录指针

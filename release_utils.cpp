@@ -54,9 +54,10 @@ bool FindDefaultRevision(string hash_file_name, string *revision) {
     while (getline(fin, tempStr)) {
         if (HasKeyWordInString(tempStr, "<default remote=")) {
             FindKeyName(tempStr, "revision=\"", "\"", revision);
-            break;
+            return true;
         }
     }
+    return false;
 }
 
 bool FindValueOfNodeName(string hash_file_name, string lineTAG, string node, string *value, bool usePath) {
