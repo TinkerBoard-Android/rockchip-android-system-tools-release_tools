@@ -22,7 +22,7 @@ gerrit_projects_array=($(ssh -p $PORT $HOST gerrit ls-projects))
 gerrit_projects_num=${#gerrit_projects_array[@]}
 echo "gerrit NUM: $gerrit_projects_num"
 
-local_project_array=($(gitolite_tool -i $PROJECT_LIST_FILE --prefix "android/"|grep -v "android/device"|grep -v "android/platform/hardware"|grep -v "android/kernel/prebuilts"))
+local_project_array=($(gitolite_tool -i $PROJECT_LIST_FILE --prefix "android/"|grep -v "android/device"|grep -v "android/platform/hardware"|grep -v "android/kernel/prebuilts"|grep -v "android/trusty"))
 local_project_num=${#local_project_array[@]}
 echo "local NUM: $local_project_num"
 
